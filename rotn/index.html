@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ROT-N</title>
+    <link rel="stylesheet" href="application.css">
+  </head>
+  <body>
+
+    <template id="rotation-template">
+      <th>{{i}}</th>
+      <td>{{rotated}}</td>
+    </template>
+
+    <template id="app-template">
+      <div class="contents">
+        <header>ROT-N</header>
+        <textarea v-model="text"></textarea>
+        <div>
+          <input id="file" type="file" :onchange="upload"/>
+        </div>
+        <table>
+          <tr v-scope="Rotation({i})" v-for="i in 25" />
+        </table>
+    </template>
+
+    <div id="app" v-scope="App()"></div>
+
+    <script src="https://unpkg.com/petite-vue"></script>
+    <script src="application.js"></script>
+  </body>
+</html>
