@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Eyes</title>
+    <link rel="stylesheet" href="application.css">
+  </head>
+  <body>
+
+    <template id="eye-template">
+      <circle class="eye1" :cx="x" :cy="y" :r="sz" ></circle>
+      <circle class="eye2" :cx="rx" :cy="ry" :r="sz * 0.5" :style="`fill: ${color}`" ></circle>
+      <circle class="eye3" :cx="rx" :cy="ry" :r="sz * 0.2" ></circle>
+    </template>
+
+    <template id="app-template">
+      <svg @mousemove="onmousemove">
+          <g
+            v-for="eye in eyes"
+            v-scope="Eye(eye)"
+          ></g>
+      </svg>
+    </template>
+
+    <div id="app" v-scope="App()"></div>
+
+    <script src="https://unpkg.com/petite-vue"></script>
+    <script src="application.js"></script>
+  </body>
+</html>
