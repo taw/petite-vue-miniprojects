@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Hello, world!</title>
+    <link rel="stylesheet" href="application.css">
+  </head>
+  <body>
+    <template id="app-template">
+      <header>Hello, {{target}}!</header>
+    </template>
+
+    <div id="app" v-scope="App()"></div>
+
+    <script src="https://unpkg.com/petite-vue"></script>
+    <script src="application.js"></script>
+  </body>
+</html>
