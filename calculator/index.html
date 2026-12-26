@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Calculator</title>
+    <link href="https://fonts.googleapis.com/css?family=Fredericka+the+Great" rel="stylesheet">
+    <link rel="stylesheet" href="application.css">
+  </head>
+  <body>
+    <template id="calculator-template">
+      <div class="display memory">
+        {{memory}}
+        {{operator}}
+      </div>
+      <div class="display current">{{display}}</div>
+      <div class="button_row">
+        <div class="btn digit" @click="digit(7)">7</div>
+        <div class="btn digit" @click="digit(8)">8</div>
+        <div class="btn digit" @click="digit(9)">9</div>
+        <div class="btn op" @click="op('÷')">÷</div>
+      </div>
+      <div class="button_row">
+        <div class="btn digit" @click="digit(4)">4</div>
+        <div class="btn digit" @click="digit(5)">5</div>
+        <div class="btn digit" @click="digit(6)">6</div>
+        <div class="btn op" @click="op('x')">x️</div>
+      </div>
+      <div class="button_row">
+        <div class="btn digit" @click="digit(1)">1</div>
+        <div class="btn digit" @click="digit(2)">2</div>
+        <div class="btn digit" @click="digit(3)">3</div>
+        <div class="btn op" @click="op('-')">-</div>
+      </div>
+      <div class="button_row">
+        <div class="btn digit" @click="digit(0)">0</div>
+        <div class="btn digit" @click="digit('.')">.</div>
+        <div class="btn op" @click="op('+')">+</div>
+        <div class="btn eq" @click="calculate()">=</div>
+      </div>
+    </template>
+
+    <template id="app-template">
+      <header>Calculator</header>
+      <div class="calculator" v-scope="Calculator()"/>
+    </template>
+
+    <div id="app" v-scope="App()"></div>
+
+    <script src="https://unpkg.com/petite-vue"></script>
+    <script src="application.js"></script>
+  </body>
+</html>
